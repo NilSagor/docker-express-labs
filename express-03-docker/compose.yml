@@ -1,0 +1,15 @@
+services:
+  notes:
+    build: .
+    image: express-03:1.0
+    ports:
+      - "3001:3000"
+    volumes:
+      - notes-data:/data
+    tmpfs:
+      - /cache
+    restart: unless-stopped
+
+volumes:
+  notes-data:
+    name: notes-data
